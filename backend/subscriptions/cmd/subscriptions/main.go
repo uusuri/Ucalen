@@ -26,19 +26,19 @@ func main() {
 	url, exists := os.LookupEnv("DATABASE_URL")
 
 	if !exists {
-		log.Fatal("No DATABASE_URL found in .env")
+		log.Fatal("THERE IS NO DATABASE_URL IN YOUR SHITTY ENV FILE, OKAY?")
 	}
 
 	config, err := config.SetupConnectionPoolConfig(url)
 
 	if err != nil {
-		log.Fatal("I HATE NIGGERS")
+		log.Fatal("SOME SHIT JUST HAPPENED BRO! I CAN'T SETUP YOUR CONNECTION POOL. CHECK YOUR CONFIG!!!")
 	}
 
 	pool, err := database.NewPostgres(context.Background(), config)
 
 	if err != nil {
-		log.Fatal("I HATE NIGGERS")
+		log.Fatal("YOUR POSTGRES SMELLS LIKE SHIT! I DON'T WANT TO WORK WITH THIS")
 	}
 
 	closer.Bind(pool.Close)
