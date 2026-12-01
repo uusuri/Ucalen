@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"log"
 	"os"
-	"time"
 
 	"github.com/joho/godotenv"
 	"github.com/uusuri/Ucalen/backend/subscriptions/internal/infrastructure/config"
@@ -29,24 +28,27 @@ func main() {
 		log.Fatal("THERE IS NO DATABASE_URL IN YOUR SHITTY ENV FILE, OKAY?")
 	}
 
+	if url == "" {
+		log.Fatal("DATABASE_URL is empty, fucker!")
+	}
+
 	config, err := config.SetupConnectionPoolConfig(url)
 
 	if err != nil {
-		log.Fatal("SOME SHIT JUST HAPPENED BRO! I CAN'T SETUP YOUR CONNECTION POOL. CHECK YOUR CONFIG!!!")
+		log.Fatal("SOME SHIT JUST HAPPENED BRO! I CAN'T SETUP YOUR CONNECTION POOL. CHECK YOUR CONFIG!!!", err)
 	}
 
-	pool, err := database.NewPostgres(context.Background(), config)
+	pool, err := database.NewPostgres(context.TODO(), config)
 
 	if err != nil {
-		log.Fatal("YOUR POSTGRES SMELLS LIKE SHIT! I DON'T WANT TO WORK WITH THIS")
+		log.Fatal("YOUR POSTGRES SMELLS LIKE SHIT! I DON'T WANT TO WORK WITH THIS", err)
 	}
 
 	closer.Bind(pool.Close)
-	closer.Close()
+	closer.Hold()
 }
 
 func cleanup() {
 	fmt.Println("Hang on, bitch! Now I have to clean up all of your's shit!")
-	time.Sleep(3 * time.Second)
 	fmt.Println("Done, fucker")
 }
