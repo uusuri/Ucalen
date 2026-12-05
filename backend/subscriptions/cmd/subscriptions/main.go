@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"time"
 
 	"github.com/joho/godotenv"
 	"github.com/uusuri/Ucalen/backend/subscriptions/internal/infrastructure/config"
@@ -38,7 +39,10 @@ func main() {
 		log.Fatal("SOME SHIT JUST HAPPENED BRO! I CAN'T SETUP YOUR CONNECTION POOL. CHECK YOUR CONFIG!!!", err)
 	}
 
-	pool, err := database.NewPostgres(context.TODO(), config)
+	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+	defer cancel()
+
+	pool, err := database.NewPostgres(ctx, config)
 
 	if err != nil {
 		log.Fatal("YOUR POSTGRES SMELLS LIKE SHIT! I DON'T WANT TO WORK WITH THIS", err)
